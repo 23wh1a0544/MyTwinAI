@@ -181,7 +181,10 @@ streamlit run app.py
 * Academic Productivity Application Design
 
 ---
+📽️ Project Demo:  
+👉 [Watch Demo Video](https://drive.google.com/file/d/1o4sYcKxMQl_sn8Mw4rqyar_oqudmI-WY/view?usp=drive_link)
 
+---
 # 📌 Conclusion
 
 My Twin AI provides an intelligent and centralized solution for managing academic activities. By integrating AI assistance, calendar synchronization, reminders, conflict detection, and schedule management, the system helps students organize their academic responsibilities efficiently and improve their productivity and time management skills.

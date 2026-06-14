@@ -1,12 +1,6 @@
-import sqlite3
+from dotenv import load_dotenv
+import os
 
-conn = sqlite3.connect("data/timetable.db")
-cursor = conn.cursor()
+load_dotenv()
 
-cursor.execute(
-    "SELECT name FROM sqlite_master WHERE type='table'"
-)
-
-print(cursor.fetchall())
-
-conn.close()
+print("KEY:", os.getenv("GOOGLE_API_KEY"))
