@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS exams(
     user_id INTEGER,
     subject TEXT,
     exam_date TEXT,
-    exam_time TEXT
+    exam_time TEXT,
+    end_time TEXT
 )
 """)
 

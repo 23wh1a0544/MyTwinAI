@@ -6,7 +6,6 @@ load_dotenv()
 
 def get_gemini_model():
 
-    print("GOOGLE_API_KEY =", os.getenv("GOOGLE_API_KEY"))
 
     return ChatGoogleGenerativeAI(
         model="gemini-2.5-flash",

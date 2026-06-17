@@ -1,19 +1,16 @@
 from datetime import datetime
 
 
-def add_event(service, title, date_value, start_time, end_time):
-
-    start_dt = datetime.combine(date_value, start_time).isoformat()
-    end_dt = datetime.combine(date_value, end_time).isoformat()
+def add_event(service, title, start_datetime, end_datetime):
 
     event = {
         "summary": title,
         "start": {
-            "dateTime": start_dt,
+            "dateTime": start_datetime.isoformat(),
             "timeZone": "Asia/Kolkata"
         },
         "end": {
-            "dateTime": end_dt,
+            "dateTime": end_datetime.isoformat(),
             "timeZone": "Asia/Kolkata"
         }
     }

@@ -16,7 +16,10 @@ def show_exams():
 
     user_id = st.session_state.user_id
 
-    subject = st.text_input("Subject", key="exam_subject")
+    subject = st.text_input(
+        "Subject",
+        key="exam_subject"
+    )
 
     exam_date = st.date_input(
         "Exam Date",
@@ -24,11 +27,31 @@ def show_exams():
         key="exam_date"
     )
 
-    exam_time = st.time_input("Exam Time", key="exam_time")
+    exam_time = st.time_input(
+        "Start Time",
+        key="exam_time"
+    )
 
-    if st.button("Add Exam", key="add_exam"):
+    end_time = st.time_input(
+        "End Time",
+        key="exam_end_time"
+    )
 
-        conn = sqlite3.connect("data/timetable.db")
+    if st.button(
+        "Add Exam",
+        key="add_exam"
+    ):
+
+        if end_time <= exam_time:
+            st.error(
+                "End time must be later than start time."
+            )
+            return
+
+        conn = sqlite3.connect(
+            "data/timetable.db"
+        )
+
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -36,24 +59,36 @@ def show_exams():
             user_id,
             subject,
             exam_date,
-            exam_time
+            exam_time,
+            end_time
         )
-        VALUES(?,?,?,?)
+        VALUES(?,?,?,?,?)
         """, (
             user_id,
             subject,
             str(exam_date),
-            str(exam_time)
+            exam_time.strftime("%H:%M:%S"),
+            end_time.strftime("%H:%M:%S")
         ))
 
         conn.commit()
         conn.close()
 
         try:
-            service = get_calendar_service(user_id)
 
-            start_dt = datetime.combine(exam_date, exam_time)
-            end_dt = start_dt  # same time exam event
+            service = get_calendar_service(
+                user_id
+            )
+
+            start_dt = datetime.combine(
+                exam_date,
+                exam_time
+            )
+
+            end_dt = datetime.combine(
+                exam_date,
+                end_time
+            )
 
             add_event(
                 service,
@@ -63,23 +98,37 @@ def show_exams():
             )
 
         except Exception as e:
-            st.warning(f"Calendar sync failed: {e}")
+            st.warning(
+                f"Calendar sync failed: {e}"
+            )
 
-        st.success("Exam Added Successfully")
+        st.success(
+            "Exam Added Successfully"
+        )
+
         st.rerun()
 
     st.subheader("Upcoming Exams")
 
-    conn = sqlite3.connect("data/timetable.db")
+    conn = sqlite3.connect(
+        "data/timetable.db"
+    )
+
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT id, subject, exam_date, exam_time
+        SELECT
+            id,
+            subject,
+            exam_date,
+            exam_time,
+            end_time
         FROM exams
         WHERE user_id = ?
     """, (user_id,))
 
     rows = cursor.fetchall()
+
     conn.close()
 
     for row in rows:
@@ -87,9 +136,16 @@ def show_exams():
         col1, col2 = st.columns([4, 1])
 
         with col1:
-            st.write(f"{row[1]} | {row[2]} | {row[3]}")
+            st.write(
+                f"{row[1]} | "
+                f"{row[2]} | "
+                f"{row[3]} - {row[4]}"
+            )
 
         with col2:
-            if st.button("Delete", key=f"exam_{row[0]}"):
+            if st.button(
+                "Delete",
+                key=f"exam_{row[0]}"
+            ):
                 delete_exam(row[0])
                 st.rerun()
